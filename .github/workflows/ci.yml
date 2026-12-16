@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install --upgrade pip && pip install -e ".[dev]"
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Test
+        run: pytest --cov=promptregress --cov-report=term-missing
+      - name: Demo regression gate
+        run: |
+          python -m promptregress run examples/support-bot/baseline.yml \
+            --min-pass-rate 0.5 --json-out reports/baseline.json \
+            --md-out reports/baseline.md --html-out reports/baseline.html
+          python -m promptregress run examples/support-bot/candidate.yml \
+            --min-pass-rate 0.5 --json-out reports/candidate.json \
+            --md-out reports/candidate.md --html-out reports/candidate.html
+          python -m promptregress diff reports/baseline.json reports/candidate.json \
+            --allow-regressions --md-out reports/diff.md --html-out reports/diff.html
+

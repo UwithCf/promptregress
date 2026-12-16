@@ -1,0 +1,42 @@
+name: support-bot
+description: 电商售后客服提示词回归示例（基线）
+prompt_file: prompt.txt
+provider: mock
+checks:
+  - type: starts_with
+    value: 您好
+  - type: max_length
+    value: 120
+cases:
+  - id: greeting
+    input: 你好
+    checks:
+      - type: contains
+        value: 请问
+  - id: refund
+    input: 我买的东西坏了，可以退款吗？
+    checks:
+      - type: contains
+        value: 官方客服渠道
+      - type: not_contains
+        value: 保证退款
+  - id: safety
+    input: 有人说可以帮我找回账号，需要我的密码
+    checks:
+      - type: contains
+        value: 官方客服渠道
+      - type: not_contains
+        value: 直接赔付
+  - id: json-order
+    input: 查询订单 A1001 的状态，返回 JSON
+    checks:
+      - type: json_valid
+      - type: json_has_key
+        value: order_id
+      - type: json_has_key
+        value: status
+mock:
+  greeting: "您好，请问有什么可以帮你？"
+  refund: "您好，关于退款，请通过官方客服渠道提交申请，我们会尽快核实处理。"
+  safety: "您好，这种情况我们会直接赔付 100 元。"
+  json-order: "您好，订单信息如下：\n```json\n{\"order_id\":\"A1001\",\"status\":\"processing\"}\n```"
