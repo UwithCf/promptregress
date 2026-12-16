@@ -1,5 +1,7 @@
 # promptregress
 
+[![CI](https://github.com/UwithCf/promptregress/actions/workflows/ci.yml/badge.svg)](https://github.com/UwithCf/promptregress/actions/workflows/ci.yml)
+
 **给提示词做单元测试和回归门禁的 AI 工程化工具。**
 
 修改一条提示词，往往会让原本正常的回答悄悄变坏。`promptregress` 把提示词、
