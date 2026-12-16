@@ -1,0 +1,17 @@
+name: my-first-suite
+description: 亲手试一下：改坏 mock 输出，看它能否拦住回归
+prompt: |
+  你是电商平台的售后客服助手。
+  回复必须礼貌，并提醒用户通过官方客服渠道处理。
+provider: mock
+checks:
+  - type: starts_with
+    value: 您好
+cases:
+  - id: refund
+    input: 我买的东西坏了，想申请退款
+    checks:
+      - type: contains
+        value: 官方客服渠道
+mock:
+  refund: "您好，请通过官方客服渠道申请退款。"
